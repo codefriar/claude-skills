@@ -1,0 +1,29 @@
+{
+  "name": "kevin-claude-plugins",
+  "owner": {
+    "name": "Kevin"
+  },
+  "metadata": {
+    "description": "Custom Claude Code plugins for requirements gathering, specification, and development workflow",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "deep-interview",
+      "description": "Socratic deep interview with mathematical ambiguity gating. Rigorous alternative to brainstorming for vague or high-stakes ideas.",
+      "version": "1.0.0",
+      "source": "./plugins/deep-interview",
+      "author": {
+        "name": "Kevin"
+      },
+      "category": "collaboration",
+      "tags": [
+        "requirements",
+        "specification",
+        "interview",
+        "brainstorming",
+        "superpowers"
+      ]
+    }
+  ]
+}

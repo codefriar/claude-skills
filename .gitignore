@@ -1,0 +1,13 @@
+# Deep interview state files (created at runtime in user projects)
+.deep-interview/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
