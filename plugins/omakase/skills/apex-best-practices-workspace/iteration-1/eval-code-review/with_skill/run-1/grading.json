@@ -1,0 +1,43 @@
+{
+  "eval_id": 1,
+  "eval_name": "code-review",
+  "run": "with_skill",
+  "expectations": [
+    {
+      "text": "Review explicitly calls out SOQL query inside the for loop in processAccounts",
+      "passed": true,
+      "evidence": "Issue 1: 'SOQL Query Inside a Loop \u2014 processAccounts' with rule AvoidSoqlInLoops cited."
+    },
+    {
+      "text": "Review explicitly calls out DML (update/delete) inside a loop",
+      "passed": true,
+      "evidence": "Issues 2 and 3 both call out DML in loops: update in processAccounts, delete in deleteOldTasks."
+    },
+    {
+      "text": "Review flags the hardcoded Salesforce record ID '0010000000WAr000'",
+      "passed": true,
+      "evidence": "Issue 4: 'Hardcoded Salesforce Record ID \u2014 getSpecialAccount' with rule AvoidHardcodingId cited."
+    },
+    {
+      "text": "Review flags the empty catch block in processWithError",
+      "passed": true,
+      "evidence": "Issue 7: 'Empty Catch Block \u2014 processWithError' with rule EmptyCatchBlock cited."
+    },
+    {
+      "text": "Review flags the missing sharing declaration (with sharing / without sharing)",
+      "passed": true,
+      "evidence": "Issue 5: 'No Sharing Declaration \u2014 Class Level' with rule ApexSharingViolations cited."
+    },
+    {
+      "text": "Review mentions missing CRUD or FLS permission checks before DML",
+      "passed": true,
+      "evidence": "Issue 6: 'No CRUD / FLS Enforcement' with rule ApexCRUDViolation cited. Fix shows WITH SECURITY_ENFORCED and Schema.sObjectType checks."
+    }
+  ],
+  "pass_rate": 1.0,
+  "summary": {
+    "passed": 6,
+    "total": 6,
+    "pass_rate": 1.0
+  }
+}

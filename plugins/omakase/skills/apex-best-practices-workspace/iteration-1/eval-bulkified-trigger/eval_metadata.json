@@ -1,0 +1,12 @@
+{
+  "eval_id": 0,
+  "eval_name": "bulkified-trigger",
+  "prompt": "I need to write an Apex trigger on Opportunity — when a deal moves to Closed Won, it should update the related Account's Last_Deal_Date__c field and create a follow-up Task assigned to the account owner. Make it production-ready.",
+  "assertions": [
+    {"id": "sharing-declaration", "text": "Code contains 'with sharing' or 'without sharing' on at least one class declaration"},
+    {"id": "no-soql-in-loop", "text": "No SOQL query (SELECT) appears directly inside a for loop body"},
+    {"id": "no-dml-in-loop", "text": "No DML statement (insert/update/delete/upsert) appears directly inside a for loop body"},
+    {"id": "trigger-handler-pattern", "text": "Logic is separated into a handler class rather than written directly in the trigger body"},
+    {"id": "apexdoc-comments", "text": "Code includes ApexDoc-style /** */ comment blocks on public classes or methods"}
+  ]
+}

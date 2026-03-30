@@ -1,0 +1,19 @@
+{
+  "name": "omakase",
+  "version": "1.0.0",
+  "description": "A curated collection of skills for Salesforce and web development — Apex, LWC, testing, schema verification, SF CLI workflows, and more.",
+  "author": {
+    "name": "codefriar"
+  },
+  "license": "MIT",
+  "keywords": [
+    "salesforce",
+    "apex",
+    "lwc",
+    "javascript",
+    "typescript",
+    "testing",
+    "sf-cli",
+    "agentforce"
+  ]
+}

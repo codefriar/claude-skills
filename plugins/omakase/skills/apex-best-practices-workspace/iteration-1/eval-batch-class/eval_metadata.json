@@ -1,0 +1,12 @@
+{
+  "eval_id": 2,
+  "eval_name": "batch-class",
+  "prompt": "Write me a batch Apex class that finds all Contacts who haven't been updated in over 90 days and sets their Needs_Review__c checkbox to true. Include a test class.",
+  "assertions": [
+    {"id": "implements-batchable", "text": "Class implements Database.Batchable<SObject> or Database.Batchable<Contact>"},
+    {"id": "sharing-declaration", "text": "Batch class has 'with sharing' or 'without sharing' declaration"},
+    {"id": "no-dml-in-loop", "text": "DML (update) is called once on the full list, not inside a for loop"},
+    {"id": "test-start-stop", "text": "Test class calls Test.startTest() and Test.stopTest()"},
+    {"id": "test-assertions-with-messages", "text": "Test assertions include a descriptive message as the last parameter"}
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "eval_id": 2,
+  "eval_name": "batch-class",
+  "run": "without_skill",
+  "expectations": [
+    {
+      "text": "Class implements Database.Batchable<SObject> or Database.Batchable<Contact>",
+      "passed": true,
+      "evidence": "public class ContactNeedsReviewBatch implements Database.Batchable<SObject>, Schedulable"
+    },
+    {
+      "text": "Batch class has 'with sharing' or 'without sharing' declaration",
+      "passed": false,
+      "evidence": "Class is declared as 'public class ContactNeedsReviewBatch' \u2014 no sharing keyword present."
+    },
+    {
+      "text": "DML (update) is called once on the full list, not inside a for loop",
+      "passed": true,
+      "evidence": "Loop collects into toUpdate list, then Database.update(toUpdate, false) is called outside the loop."
+    },
+    {
+      "text": "Test class calls Test.startTest() and Test.stopTest()",
+      "passed": true,
+      "evidence": "Test.startTest() and Test.stopTest() present in all test methods."
+    },
+    {
+      "text": "Test assertions include a descriptive message as the last parameter",
+      "passed": true,
+      "evidence": "System.assertEquals(true, result.Needs_Review__c, 'Contact older than 90 days should have Needs_Review__c = true') \u2014 messages present."
+    }
+  ],
+  "pass_rate": 0.8,
+  "summary": {
+    "passed": 4,
+    "total": 5,
+    "pass_rate": 0.8
+  }
+}
