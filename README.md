@@ -23,7 +23,7 @@ Socratic deep interview with mathematical ambiguity gating. A rigorous alternati
 ### Add the marketplace
 
 ```
-/plugin marketplace add YOUR_GITHUB_USERNAME/kevin-claude-plugins
+/plugin marketplace add codefriar/claude-skills
 ```
 
 ### Install a plugin

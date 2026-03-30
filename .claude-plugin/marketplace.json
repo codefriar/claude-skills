@@ -1,7 +1,7 @@
 {
-  "name": "kevin-claude-plugins",
+  "name": "codefriar-claude-plugins",
   "owner": {
-    "name": "Kevin"
+    "name": "codefriar"
   },
   "metadata": {
     "description": "Custom Claude Code plugins for requirements gathering, specification, and development workflow",
