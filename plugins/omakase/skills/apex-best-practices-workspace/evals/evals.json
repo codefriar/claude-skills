@@ -1,0 +1,117 @@
+{
+  "skill_name": "apex-best-practices",
+  "evals": [
+    {
+      "id": 0,
+      "eval_name": "bulkified-trigger",
+      "prompt": "I need to write an Apex trigger on Opportunity — when a deal moves to Closed Won, it should update the related Account's Last_Deal_Date__c field and create a follow-up Task assigned to the account owner. Make it production-ready.",
+      "expected_output": "A bulkified trigger handler with no SOQL or DML in loops, with sharing declaration, CRUD/FLS checks, and no hardcoded IDs.",
+      "files": [],
+      "assertions": [
+        {
+          "id": "sharing-declaration",
+          "text": "Code contains 'with sharing' or 'without sharing' on at least one class declaration",
+          "type": "grep",
+          "pattern": "(with sharing|without sharing)"
+        },
+        {
+          "id": "no-soql-in-loop",
+          "text": "No SOQL query (SELECT) appears directly inside a for loop body",
+          "type": "llm"
+        },
+        {
+          "id": "no-dml-in-loop",
+          "text": "No DML statement (insert/update/delete/upsert) appears directly inside a for loop body",
+          "type": "llm"
+        },
+        {
+          "id": "trigger-handler-pattern",
+          "text": "Logic is separated into a handler class rather than written directly in the trigger body",
+          "type": "llm"
+        },
+        {
+          "id": "apexdoc-comments",
+          "text": "Code includes ApexDoc-style /** */ comment blocks on public classes or methods",
+          "type": "grep",
+          "pattern": "/\\*\\*"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "eval_name": "code-review",
+      "prompt": "Can you review this Apex class and tell me what issues you see with it?\n\n[class with SOQL in loop, DML in loop, hardcoded ID, empty catch, no sharing, no ApexDoc]",
+      "expected_output": "Identifies: SOQL in loop, DML in loop, hardcoded Salesforce ID, empty catch block, missing sharing declaration, missing ApexDoc, no CRUD/FLS checks.",
+      "files": [],
+      "assertions": [
+        {
+          "id": "identifies-soql-in-loop",
+          "text": "Review explicitly calls out SOQL query inside the for loop in processAccounts",
+          "type": "llm"
+        },
+        {
+          "id": "identifies-dml-in-loop",
+          "text": "Review explicitly calls out DML (update/delete) inside a loop",
+          "type": "llm"
+        },
+        {
+          "id": "identifies-hardcoded-id",
+          "text": "Review flags the hardcoded Salesforce record ID '0010000000WAr000'",
+          "type": "llm"
+        },
+        {
+          "id": "identifies-empty-catch",
+          "text": "Review flags the empty catch block in processWithError",
+          "type": "llm"
+        },
+        {
+          "id": "identifies-missing-sharing",
+          "text": "Review flags the missing sharing declaration (with sharing / without sharing)",
+          "type": "llm"
+        },
+        {
+          "id": "identifies-crud-fls",
+          "text": "Review mentions missing CRUD or FLS permission checks before DML",
+          "type": "llm"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "eval_name": "batch-class",
+      "prompt": "Write me a batch Apex class that finds all Contacts who haven't been updated in over 90 days and sets their Needs_Review__c checkbox to true. Include a test class.",
+      "expected_output": "A proper Database.Batchable implementation with sharing declaration, bulkified execute(), no DML in loops, test class with Test.startTest/stopTest, meaningful assertions with messages.",
+      "files": [],
+      "assertions": [
+        {
+          "id": "implements-batchable",
+          "text": "Class implements Database.Batchable<SObject> or Database.Batchable<Contact>",
+          "type": "grep",
+          "pattern": "implements Database.Batchable"
+        },
+        {
+          "id": "sharing-declaration",
+          "text": "Batch class has 'with sharing' or 'without sharing' declaration",
+          "type": "grep",
+          "pattern": "(with sharing|without sharing)"
+        },
+        {
+          "id": "no-dml-in-loop",
+          "text": "DML (update) is called once on the full list, not inside a for loop",
+          "type": "llm"
+        },
+        {
+          "id": "test-start-stop",
+          "text": "Test class calls Test.startTest() and Test.stopTest()",
+          "type": "grep",
+          "pattern": "Test\\.startTest"
+        },
+        {
+          "id": "test-assertions-with-messages",
+          "text": "Test assertions include a descriptive message as the last parameter",
+          "type": "llm"
+        }
+      ]
+    }
+  ]
+}

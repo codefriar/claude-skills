@@ -1,0 +1,43 @@
+{
+  "eval_id": 1,
+  "eval_name": "code-review",
+  "run": "without_skill",
+  "expectations": [
+    {
+      "text": "Review explicitly calls out SOQL query inside the for loop in processAccounts",
+      "passed": true,
+      "evidence": "Issue 1: 'SOQL Query Inside a Loop (Critical)' in processAccounts."
+    },
+    {
+      "text": "Review explicitly calls out DML (update/delete) inside a loop",
+      "passed": true,
+      "evidence": "Issues 2 and 3 both call out DML in loops: update and delete."
+    },
+    {
+      "text": "Review flags the hardcoded Salesforce record ID '0010000000WAr000'",
+      "passed": true,
+      "evidence": "Issue 4: 'Hardcoded Record ID (High)' flags '0010000000WAr000'."
+    },
+    {
+      "text": "Review flags the empty catch block in processWithError",
+      "passed": true,
+      "evidence": "Issue 5: 'Empty Catch Block / Silent Error Suppression (High)'."
+    },
+    {
+      "text": "Review flags the missing sharing declaration (with sharing / without sharing)",
+      "passed": true,
+      "evidence": "Issue 7: 'No Sharing Declaration (Medium)' mentions with sharing / without sharing."
+    },
+    {
+      "text": "Review mentions missing CRUD or FLS permission checks before DML",
+      "passed": false,
+      "evidence": "Baseline review has 8 issues but none explicitly mention CRUD/FLS enforcement or WITH SECURITY_ENFORCED. Closest is Issue 7 about sharing, which is record-level not field-level."
+    }
+  ],
+  "pass_rate": 0.8333,
+  "summary": {
+    "passed": 5,
+    "total": 6,
+    "pass_rate": 0.8333
+  }
+}

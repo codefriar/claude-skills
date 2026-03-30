@@ -4,7 +4,7 @@
     "name": "codefriar"
   },
   "metadata": {
-    "description": "Custom Claude Code plugins for requirements gathering, specification, and development workflow",
+    "description": "Custom Claude Code plugins for requirements gathering, specification, and Salesforce development workflow",
     "version": "1.0.0"
   },
   "plugins": [
@@ -13,17 +13,18 @@
       "description": "Socratic deep interview with mathematical ambiguity gating. Rigorous alternative to brainstorming for vague or high-stakes ideas.",
       "version": "1.0.0",
       "source": "./plugins/deep-interview",
-      "author": {
-        "name": "Kevin"
-      },
+      "author": { "name": "codefriar" },
       "category": "collaboration",
-      "tags": [
-        "requirements",
-        "specification",
-        "interview",
-        "brainstorming",
-        "superpowers"
-      ]
+      "tags": ["requirements", "specification", "interview", "brainstorming", "superpowers"]
+    },
+    {
+      "name": "omakase",
+      "description": "A curated collection of skills for Salesforce and web development — Apex, LWC, testing, schema verification, SF CLI workflows, and more.",
+      "version": "1.0.0",
+      "source": "./plugins/omakase",
+      "author": { "name": "codefriar" },
+      "category": "salesforce",
+      "tags": ["salesforce", "apex", "lwc", "javascript", "typescript", "testing", "sf-cli", "agentforce"]
     }
   ]
 }

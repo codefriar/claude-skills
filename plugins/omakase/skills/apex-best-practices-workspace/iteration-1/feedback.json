@@ -1,0 +1,20 @@
+{
+  "reviews": [
+    {
+      "run_id": "eval-bulkified-trigger-with_skill",
+      "feedback": "All triggers must implement the Trigger action Framework - found here: https://github.com/mitchspano/trigger-actions-framework",
+      "timestamp": "2026-03-30T15:53:01.195Z"
+    },
+    {
+      "run_id": "eval-bulkified-trigger-without_skill",
+      "feedback": "I like the version with skill better.",
+      "timestamp": "2026-03-30T15:53:01.195Z"
+    },
+    {
+      "run_id": "eval-code-review-with_skill",
+      "feedback": "the fixes are correct.",
+      "timestamp": "2026-03-30T15:53:01.195Z"
+    }
+  ],
+  "status": "in_progress"
+}

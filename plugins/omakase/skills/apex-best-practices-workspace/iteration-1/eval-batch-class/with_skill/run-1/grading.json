@@ -1,0 +1,38 @@
+{
+  "eval_id": 2,
+  "eval_name": "batch-class",
+  "run": "with_skill",
+  "expectations": [
+    {
+      "text": "Class implements Database.Batchable<SObject> or Database.Batchable<Contact>",
+      "passed": true,
+      "evidence": "public with sharing class ContactNeedsReviewBatch implements Database.Batchable<SObject>"
+    },
+    {
+      "text": "Batch class has 'with sharing' or 'without sharing' declaration",
+      "passed": true,
+      "evidence": "public with sharing class ContactNeedsReviewBatch"
+    },
+    {
+      "text": "DML (update) is called once on the full list, not inside a for loop",
+      "passed": true,
+      "evidence": "Loop collects into contactsToUpdate, then single 'update contactsToUpdate' outside loop."
+    },
+    {
+      "text": "Test class calls Test.startTest() and Test.stopTest()",
+      "passed": true,
+      "evidence": "All 4 test methods include Test.startTest() and Test.stopTest()."
+    },
+    {
+      "text": "Test assertions include a descriptive message as the last parameter",
+      "passed": true,
+      "evidence": "Assert.areEqual(true, updatedContact.Needs_Review__c, 'Stale contact should have Needs_Review__c set to true') \u2014 all assertions have messages."
+    }
+  ],
+  "pass_rate": 1.0,
+  "summary": {
+    "passed": 5,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}

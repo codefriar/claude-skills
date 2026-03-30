@@ -1,0 +1,13 @@
+{
+  "eval_id": 1,
+  "eval_name": "code-review",
+  "prompt": "Can you review this Apex class and tell me what issues you see with it? [AccountProcessor with SOQL-in-loop, DML-in-loop, hardcoded ID, empty catch, no sharing]",
+  "assertions": [
+    {"id": "identifies-soql-in-loop", "text": "Review explicitly calls out SOQL query inside the for loop in processAccounts"},
+    {"id": "identifies-dml-in-loop", "text": "Review explicitly calls out DML (update/delete) inside a loop"},
+    {"id": "identifies-hardcoded-id", "text": "Review flags the hardcoded Salesforce record ID '0010000000WAr000'"},
+    {"id": "identifies-empty-catch", "text": "Review flags the empty catch block in processWithError"},
+    {"id": "identifies-missing-sharing", "text": "Review flags the missing sharing declaration (with sharing / without sharing)"},
+    {"id": "identifies-crud-fls", "text": "Review mentions missing CRUD or FLS permission checks before DML"}
+  ]
+}

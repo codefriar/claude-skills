@@ -1,0 +1,38 @@
+{
+  "eval_id": 0,
+  "eval_name": "bulkified-trigger",
+  "run": "with_skill",
+  "expectations": [
+    {
+      "text": "Code contains 'with sharing' or 'without sharing' on at least one class declaration",
+      "passed": true,
+      "evidence": "public with sharing class OpportunityTriggerHandler"
+    },
+    {
+      "text": "No SOQL query (SELECT) appears directly inside a for loop body",
+      "passed": true,
+      "evidence": "All queries are in a dedicated queryAccounts() method called outside any loop. Single SELECT outside all loops."
+    },
+    {
+      "text": "No DML statement (insert/update/delete/upsert) appears directly inside a for loop body",
+      "passed": true,
+      "evidence": "update accountsToUpdate and insert tasksToInsert both called outside loops after collection phase."
+    },
+    {
+      "text": "Logic is separated into a handler class rather than written directly in the trigger body",
+      "passed": true,
+      "evidence": "Thin trigger delegates to OpportunityTriggerHandler. Trigger body is 5 lines; all logic in handler."
+    },
+    {
+      "text": "Code includes ApexDoc-style /** */ comment blocks on public classes or methods",
+      "passed": true,
+      "evidence": "/** */ blocks on all public and private methods, plus class-level doc. Also includes @param and @return tags."
+    }
+  ],
+  "pass_rate": 1.0,
+  "summary": {
+    "passed": 5,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}
